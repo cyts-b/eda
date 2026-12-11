@@ -1,0 +1,54 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-11T09:11:24Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap"
+    },
+    "dm-serif-display": {
+      "family": "DM Serif Display",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "data",
+    "assumptions",
+    "hypotheses",
+    "0a5beaf4",
+    "h1",
+    "h2",
+    "h3",
+    "recommend",
+    "limits"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The question, the data and the assumptions behind the analysis",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Three hypotheses, tested one after the other",
+      "start": "hypotheses"
+    },
+    "s3": {
+      "description": "What it means for Bonnie and what the data cannot tell us",
+      "start": "recommend"
+    }
+  },
+  "title": "Where does renovation pay off?"
+}
