@@ -1,0 +1,41 @@
+# Renovation returns vs. eviction exposure (ruthlessly pragmatic edition)
+
+A terse, decision-focused edition of the renovation analysis in `../04_eda.ipynb`,
+with a supplementary eviction analysis (H4). Sections 1–4 use the same data,
+calculations and results as `04_eda.ipynb` (all 16 text outputs are identical).
+Only the wording, the gray chart palette and the chart titles differ.
+
+- `ruthless_pragmatic.ipynb`: the analysis.
+- `images/`: charts saved by the notebook.
+
+## H4: eviction data (downloaded to `../data/` on first run, gitignored)
+
+| File | Source | Licence |
+|---|---|---|
+| `eviction_lab_WA_tracts.csv` | Eviction Lab, Princeton University, legacy validated tract data | ODC-BY 1.0 |
+| `eviction_lab_US_counties.csv` | Eviction Lab, legacy validated county data | ODC-BY 1.0 |
+| `census_tract_zcta_rel_2010_WA.csv` | US Census Bureau, 2010 ZCTA–tract relationship file (WA rows) | public domain |
+| `census_zcta_place_rel_2010_WA.csv` | US Census Bureau, 2010 ZCTA–place relationship file (WA rows) | public domain |
+| `census_places_WA.txt` | US Census Bureau, WA place FIPS codes and names | public domain |
+
+Citation: Gromis, A., Fellows, I., Hendrickson, J. R., Edmonds, L., Leung, L., Porton, A., and Desmond, M.
+*Estimating Eviction Prevalence across the United States.* Princeton University Eviction Lab, 2022.
+https://data-downloads.evictionlab.org
+
+Method and caveats:
+- **Years.** King County has eviction data for 2013 and 2015, but not 2014. The two years are averaged to bracket the May 2014 – May 2015 sales period.
+- **Tract to ZIP.** Tracts are mapped to ZIP areas (2010 ZCTAs) by each tract's share of housing units. Each ZIP is assigned to the city holding most of its homes.
+- **Measures.**
+  - *Judgment rate*: Eviction Lab's `evictions`, i.e. judgments ordering the renter to leave, at most one per address per year. This is the "successful eviction" measure.
+  - *Filing rate*: all cases filed.
+- **Data quality.**
+  - Eviction Lab flags all King County tract rows as likely undercounts (`low.flag`).
+  - The US comparison covers only the 991 counties with legacy data.
+  - The counts are mostly unpaid-rent cases, not renovation terminations.
+- **Law.** The legal requirements (RCW 59.18.650 / 59.18.200; Seattle Just Cause Eviction and Tenant Relocation Assistance ordinances, SDCI Director's Rule 4-2025) are as of 2025, not 2014–15. Other cities' and unincorporated King County ordinances were not checked. This is not legal advice.
+
+Other differences from `04_eda.ipynb`: no interactive Plotly map.
+
+Run from this folder (needs internet for the first-run downloads and the map tiles):
+
+    uv run --with nbconvert jupyter nbconvert --to notebook --execute --inplace ruthless_pragmatic.ipynb
