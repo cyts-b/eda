@@ -135,6 +135,7 @@ data/*.tsv
 data/*.zip
 data/*.gsv
 data/*.json
+data/*.txt
 
 # models
 models/*.pickle
