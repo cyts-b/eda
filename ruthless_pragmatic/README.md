@@ -26,8 +26,8 @@ Method and caveats:
 - **Years.** King County has eviction data for 2013 and 2015, but not 2014. The two years are averaged to bracket the May 2014 – May 2015 sales period.
 - **Tract to ZIP.** Tracts are mapped to ZIP areas (2010 ZCTAs) by each tract's share of housing units. Each ZIP is assigned to the city holding most of its homes.
 - **Measures.**
-  - *Judgment rate*: Eviction Lab's `evictions`, i.e. judgments ordering the renter to leave, at most one per address per year. This is the "successful eviction" measure.
-  - *Filing rate*: all cases filed.
+  - *Success share* (main metric): judgments ordering the renter to leave ÷ filings, i.e. how often an eviction case succeeds in an area. ZIP codes with fewer than 20 filings a year are flagged and left out of the tests; cities are shown only with at least 50 filings a year.
+  - *Filing rate* and *judgment rate* per 100 renter households: context only.
 - **Data quality.**
   - Eviction Lab flags all King County tract rows as likely undercounts (`low.flag`).
   - The US comparison covers only the 991 counties with legacy data.
