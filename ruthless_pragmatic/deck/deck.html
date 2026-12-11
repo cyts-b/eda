@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovation returns vs. eviction exposure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+:root { --paper:#F2F3F5; --panel:#E3E6EA; --ink:#111418; --body:#3E4650; --muted:#5B6470; --rule:#C3C9D0; --red:#B42318; --mono:'JetBrains Mono','Courier New',monospace; }
+section { padding:128px; background:var(--paper); color:var(--ink); font-family:'Inter',Arial,sans-serif; display:flex; flex-direction:column; }
+section.dark { background:var(--ink); color:var(--panel); }
+section.foot { padding:128px 128px 160px; }
+.eyebrow { font-family:var(--mono); font-size:24px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0; }
+section.dark .eyebrow { color:#9AA5B1; }
+h1 { font-size:96px; font-weight:700; letter-spacing:-0.03em; line-height:1.02; margin:16px 0 32px; }
+h2 { font-size:60px; font-weight:600; letter-spacing:-0.02em; line-height:1.08; margin:12px 0 40px; }
+h3 { font-size:28px; font-weight:700; margin:0 0 8px; }
+p { font-size:28px; line-height:1.4; color:var(--body); margin:0 0 16px; }
+section.dark p { color:#BCC4CD; }
+.lead { font-size:40px; line-height:1.3; color:var(--ink); }
+section.dark .lead { color:var(--panel); }
+.mono { font-family:var(--mono); }
+.small { font-size:24px; }
+.src { position:absolute; left:128px; bottom:64px; width:1664px; font-family:var(--mono); font-size:24px; color:var(--muted); margin:0; }
+.verdict { display:inline-block; font-family:var(--mono); font-size:24px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; border:2px solid var(--ink); padding:6px 14px; margin:0 0 24px; color:var(--ink); }
+.verdict.partial { border-color:var(--muted); color:var(--muted); }
+.verdict.no { border-color:var(--red); color:var(--red); }
+.result { display:grid; grid-template-columns:1fr 620px; gap:64px; align-items:start; flex:1; }
+.chart { background:#FAFBFC; border:1px solid var(--rule); padding:16px; display:flex; justify-content:center; }
+.side p { margin-bottom:20px; }
+.side .act { border-top:2px solid var(--ink); padding-top:16px; color:var(--ink); }
+table { width:100%; border-collapse:collapse; }
+th { font-family:var(--mono); font-size:24px; font-weight:400; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); text-align:left; border-bottom:2px solid var(--ink); padding:0 16px 12px 0; }
+td { font-size:28px; color:var(--ink); border-bottom:1px solid var(--rule); padding:14px 16px 14px 0; }
+td.num, th.num { font-family:var(--mono); text-align:right; }
+tr.flag td { color:var(--red); }
+.stats { display:grid; grid-template-columns:repeat(2, 1fr); gap:0; border-top:2px solid var(--panel); }
+.stat { padding:32px 48px 32px 0; }
+.stat .big { font-family:var(--mono); font-size:120px; font-weight:700; line-height:1; color:var(--panel); margin:0 0 16px; letter-spacing:-0.04em; }
+.stat .big.red { color:#F97066; }
+.list { display:flex; flex-direction:column; }
+.item { display:grid; grid-template-columns:80px 1fr; gap:24px; border-top:1px solid var(--rule); padding:20px 0; }
+.item:first-child { border-top:2px solid var(--ink); }
+.item .n { font-family:var(--mono); font-size:28px; font-weight:700; color:var(--muted); margin:0; }
+.item p { margin:0; color:var(--ink); }
+.cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:48px; }
+.cols .col { border-top:2px solid var(--ink); padding-top:20px; }
+
+/* standalone viewer */
+html,body{margin:0;height:100%;background:#1b1b1b;overflow:hidden}
+section{width:1920px;height:1080px;box-sizing:border-box;position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;display:none}
+section.on{display:flex}
+aside{display:none}
+#n{position:fixed;right:16px;bottom:12px;font:14px/1 sans-serif;color:#aaa}
+@media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;background:none}
+section{display:flex!important;position:relative;transform:none!important;break-after:page}#n{display:none}}
+</style></head><body>
+<section id="cover" class="dark">
+<p class="eyebrow">Portfolio memo · Bonnie Williams</p>
+<div style="flex:1"></div>
+<h1 style="width:1400px">Renovation returns vs. eviction exposure</h1>
+<p class="lead" style="width:1300px">Which houses to renovate, where to buy, what to expect, and what ending a tenancy to renovate costs.</p>
+<p class="mono small" style="margin-top:48px">King County, WA · 21,597 sales, May 2014 – May 2015 · eviction data 2013/2015 · law as of 2025</p>
+<aside>Four questions, one decision. All gains are gross: the sales data has no renovation, holding, legal or relocation costs. Associations only, not causation.</aside>
+</section>
+
+<section id="brief">
+<p class="eyebrow">Inputs</p>
+<h2>Three data sources, one set of constraints</h2>
+<div class="cols">
+<div class="col"><h3>Sales</h3><p>21,597 King County house sales, May 2014 – May 2015. One correction: 744 renovation years carried an extra zero.</p></div>
+<div class="col"><h3>Evictions</h3><p>Eviction Lab, Princeton: filings and judgments per census tract, 2013 and 2015 (no 2014), mapped to ZIP codes and cities.</p></div>
+<div class="col"><h3>Law</h3><p>Washington State and City of Seattle rules for ending a tenancy to renovate, as of 2025.</p></div>
+</div>
+<div style="flex:1"></div>
+<table>
+<tr><th>Constraint</th><th>Consequence</th></tr>
+<tr><td>No renovation, holding, legal or relocation costs</td><td>Every gain is gross</td></tr>
+<tr><td>Observational data</td><td>Association, not causation</td></tr>
+<tr><td>Prices 2014–15, law 2025</td><td>Re-price and verify with counsel before acting</td></tr>
+</table>
+<aside>Eviction Lab data is shared under ODC-BY 1.0 (Gromis et al., 2022). Eviction Lab flags all King County tract rows as likely undercounts, so true rates are higher; the comparisons between areas still hold if the undercount is similar everywhere.</aside>
+</section>
+
+<section id="questions">
+<p class="eyebrow">Questions</p>
+<h2>Four hypotheses, four verdicts</h2>
+<table>
+<tr><th></th><th>Question</th><th>Hypothesis</th><th>Verdict</th></tr>
+<tr><td class="mono">H1</td><td>Which houses to renovate?</td><td>The premium is highest for older homes</td><td class="mono">Partly</td></tr>
+<tr><td class="mono">H2</td><td>What gain to expect?</td><td>Houses bought below the ZIP price gain most</td><td class="mono">Yes</td></tr>
+<tr><td class="mono">H3</td><td>Where to buy?</td><td>The premium is highest in low-price ZIP codes</td><td class="mono">Yes</td></tr>
+<tr><td class="mono">H4</td><td>Where is ending a tenancy easiest, and does it pay?</td><td>Evictions succeed more often where renovation gains are highest</td><td class="mono">Partly</td></tr>
+</table>
+<aside>Price per square foot throughout. Medians, not averages. A p-value below 0.05 means the result is unlikely to be chance.</aside>
+</section>
+
+<section id="h1">
+<p class="eyebrow">H1 · Asset selection</p>
+<h2>Renovate 1940–79 builds only</h2>
+<div class="result">
+<div class="chart"><img src="../images/renovation_by_build_era.png" alt="Bar chart of price per square foot for renovated vs. never-renovated homes by build era; the renovated bars are higher for 1940–59 and 1960–79 builds." style="width:946px;height:402px;object-fit:contain"></div>
+<div class="side">
+<p class="verdict partial">Partly supported</p>
+<p>Matched on ZIP, grade, size and era, renovation adds <b>+15%</b> per sq ft for 1960–79 builds (p &lt; 0.001) and <b>+5%</b> for 1940–59 (p ≈ 0.03).</p>
+<p>Pre-1940: −3%, no effect. Post-1980: too few renovations.</p>
+<p class="act">Renovate mid-century stock. Sell pre-1940 houses as they are.</p>
+</div>
+</div>
+<aside>The raw gap for 1960–79 is +40% ($301 vs. $216 per sq ft), but most of it is location and grade: renovated houses sit in better areas. Comparing like with like leaves +15%.</aside>
+</section>
+
+<section id="h2">
+<p class="eyebrow">H2 · Return</p>
+<h2>Buy below the ZIP price, sell at it</h2>
+<div class="result">
+<div class="chart"><img src="../images/bargain_gains.png" alt="Chart of the 176 houses sold twice: the further below the ZIP code’s median price per square foot a house was bought, the larger its resale gain." style="width:946px;height:583px;object-fit:contain"></div>
+<div class="side">
+<p class="verdict">Supported</p>
+<p>176 houses sold twice. Median: <b>+54%</b> (≈ $119,000) in <b>178 days</b>; 95% sold higher.</p>
+<p>Bought ~42% below ZIP price: <b>+72%</b>. Bought at or above it: <b>+8%</b>. p &lt; 0.001.</p>
+<p class="act">Underwrite resale at the ZIP median price per sq ft, net of all costs.</p>
+</div>
+</div>
+<aside>The deepest-discount quarter resold at about the ZIP median (−2%), not above it: the gain is the house catching up to its area. Q&amp;A: −42% to −2% implies about +68%, not +72%, because each column is the median of its own distribution; per house the numbers add up exactly (checked in the notebook). Work done between the two sales isn’t recorded.</aside>
+</section>
+
+<section id="h3">
+<p class="eyebrow">H3 · Location</p>
+<h2>The premium is in cheap and middle ZIP codes</h2>
+<div class="result">
+<div class="chart"><img src="../images/renovation_gain_map.png" alt="Map of King County ZIP codes shaded by price group, with dollar signs sized by the renovation gap; the largest are 98146 (+29%), 98070 (+28%), 98144 (+24%), 98188 (+21%) and 98168 (+17%), mostly in the south." style="width:890px;height:620px;object-fit:contain"></div>
+<div class="side">
+<p class="verdict">Supported</p>
+<p>Improved vs. rundown pre-1970 homes, median gap per sq ft: <b>+8%</b> cheap, +3% middle, <b>−2%</b> pricey. p &lt; 0.001.</p>
+<p>Top gaps: 98146 +29%, 98070 +28%, 98144 +24%, 98188 +21%, 98168 +17%.</p>
+<p class="act">Renovate in cheap and middle areas. Sell pricey-area stock as is.</p>
+</div>
+</div>
+<aside>57 ZIP codes have at least 10 rundown and 10 improved sales. 98146 and 98144 are strong in total price too (+58% and +56%); 98168 and 98188 only per square foot. Only about 7% of “improved” homes have a recorded renovation, so this measures the value of good condition. Vashon (98070) rests on just 10 rundown sales.</aside>
+</section>
+
+<section id="h4-outcomes">
+<p class="eyebrow">H4 · Eviction success by area</p>
+<h2>43% of filings succeed, more in cheap areas</h2>
+<div class="result">
+<div class="chart"><img src="../images/eviction_success_map.png" alt="Map of King County ZIP codes shaded by the share of eviction filings that end in an order to leave, 25% to 55%; darker in the south county. Top renovation-gap ZIP codes marked: 98146 47%, 98188 44%, 98168 43%, 98144 40%, 98070 too few cases. ZIP codes with fewer than 20 filings a year are hatched." style="width:883px;height:620px;object-fit:contain"></div>
+<div class="side">
+<p>Share of filings ending in an order to leave, median ZIP code:</p>
+<table style="margin:8px 0 24px">
+<tr><th>ZIP group</th><th class="num">Success</th></tr>
+<tr><td>Cheap</td><td class="num">44%</td></tr>
+<tr><td>Middle</td><td class="num">41%</td></tr>
+<tr><td>Pricey</td><td class="num">37%</td></tr>
+</table>
+<p>Cheap vs. pricey: p = 0.003. Real, but only ≈ 7 points.</p>
+<p class="small">ZIP codes with ≥ 20 filings a year (54 of 70). 2013/2015.</p>
+</div>
+</div>
+<aside>Success share = judgments ordering the renter to leave ÷ filings. It compares how cases end in each area, independent of how many are filed. Filings predict judgments closely (rho 0.90 across 397 tracts), so the share is a fair summary. Case volume differs far more than success: cheap ZIP codes have about 5× the filings per renter household of pricey ones. Most cases are about unpaid rent, not renovation.</aside>
+</section>
+
+<section id="h4-region">
+<p class="eyebrow">H4 · Regional context</p>
+<h2>Evictions succeed more often in the south county</h2>
+<div class="result">
+<div class="chart"><img src="../images/success_share_by_city.png" alt="Dot plot of the share of eviction filings that succeed by King County city: Auburn 51%, Kent 49%, White Center 47% highest; Seattle 38%, Bellevue 35%, Covington 31% lowest; King County 43%. White Center, SeaTac, Tukwila and Seattle are marked as home to top-5 renovation-gap ZIP codes." style="width:756px;height:620px;object-fit:contain"></div>
+<div class="side">
+<p style="transform:translate(19px, 0)">Seattle <b>38%</b> vs. rest of King County <b>44%</b> of filings succeed.</p>
+<table style="margin-top:8px">
+<tr><th>County</th><th class="num">Success</th></tr>
+<tr><td>Clark</td><td class="num">71%</td></tr>
+<tr><td>Snohomish</td><td class="num">69%</td></tr>
+<tr><td>Kitsap</td><td class="num">54%</td></tr>
+<tr><td>Washington</td><td class="num">52%</td></tr>
+<tr><td>Pierce</td><td class="num">45%</td></tr>
+<tr class="flag"><td>King</td><td class="num">43%</td></tr>
+</table>
+</div>
+</div>
+<aside>King County has the lowest success share of the large Washington counties. The 991 US counties in Eviction Lab’s legacy data average 48%, but that sample is not the whole US. By city: Covington 31% and Bellevue 35% at the bottom, Kent 49% and Auburn 51% at the top. Cities with at least 50 filings a year are shown. Each ZIP code is assigned to the city holding most of its homes, so split ZIP codes such as 98146 are approximate.</aside>
+</section>
+
+<section id="h4-gain">
+<p class="eyebrow">H4 · Gain vs. eviction success</p>
+<h2>Eviction success does not track the gain</h2>
+<div class="result">
+<div class="chart"><img src="../images/gain_vs_success_share.png" alt="Scatter plot of 49 ZIP codes: renovation gap per square foot against the share of eviction filings that succeed, 27% to 51%. No clear trend; 98146 (47%), 98188, 98168 and 98144 (40%) are labelled." style="width:880px;height:584px;object-fit:contain"></div>
+<div class="side">
+<p class="verdict partial">Partly supported</p>
+<table>
+<tr><th>ZIP</th><th class="num">Gap</th><th class="num">Success</th><th>Seattle</th></tr>
+<tr><td class="mono">98146</td><td class="num">+29%</td><td class="num">47%</td><td>no</td></tr>
+<tr><td class="mono">98070</td><td class="num">+28%</td><td class="num">n/a</td><td>no</td></tr>
+<tr><td class="mono">98144</td><td class="num">+24%</td><td class="num">40%</td><td>yes</td></tr>
+<tr><td class="mono">98188</td><td class="num">+21%</td><td class="num">44%</td><td>no</td></tr>
+<tr><td class="mono">98168</td><td class="num">+17%</td><td class="num">44%</td><td>no</td></tr>
+</table>
+<p class="small" style="margin-top:20px">County median 41%. Gap vs. success ρ = 0.23, p = 0.11: no clear link.</p>
+</div>
+</div>
+<aside>Success varies by area, but not with the renovation gain. Of the top five, only 98146 (White Center) sits clearly above the county median; 98188 and 98168 are close to it, and 98144 is just below. Vashon (98070) has only about 6 filings a year, too few to rate. Seattle’s extra rules (Tenant Relocation License, relocation assistance) apply only to 98144. The other four follow state law plus any city or King County ordinance, which we did not check. Choose by gain; the eviction data does not change the ranking.</aside>
+</section>
+
+<section id="h4-cost" class="dark">
+<p class="eyebrow">H4 · Cost of a renovation termination</p>
+<h2>Time, not money, is the cost</h2>
+<div class="stats">
+<div class="stat"><p class="big">2.3%</p><p>of the median gross gain ($118,875): Seattle’s owner share of relocation assistance, <b>$2,677</b> per eligible low-income household.</p></div>
+<div class="stat"><p class="big red">+68%</p><p>on the median 178-day holding period: the <b>120 days’ notice</b> state law requires before a substantial rehabilitation.</p></div>
+</div>
+<div style="flex:1"></div>
+<p class="lead" style="width:1500px">The legal bar is set by jurisdiction, not neighbourhood. A high local eviction rate does not lower it.</p>
+<aside>Sources: RCW 59.18.650 and 59.18.200 (ESHB 1236, 2021): substantial rehabilitation is a listed cause, with 120 days’ written notice. Seattle Just Cause Eviction Ordinance: requires a Tenant Relocation License first. SDCI Director’s Rule 4-2025: $5,354 per eligible low-income household, half paid by the owner. Law as of 2025, not legal advice; verify with counsel. Vacant units carry none of this cost.</aside>
+</section>
+
+<section id="actions">
+<p class="eyebrow">Decision</p>
+<h2>Five actions</h2>
+<div class="list">
+<div class="item"><p class="n">01</p><p><b>Acquire and renovate 1940–79 houses in cheap and middle ZIP codes.</b> Priority 98146 (outside Seattle’s extra rules) and 98144 (inside them): both strong per sq ft and in total price.</p></div>
+<div class="item"><p class="n">02</p><p><b>Sell pricey-area holdings as they are.</b> No measurable premium there.</p></div>
+<div class="item"><p class="n">03</p><p><b>Underwrite every flip at the ZIP median price per sq ft,</b> net of renovation, holding, legal and relocation costs. Add 120 days for any tenant-occupied unit.</p></div>
+<div class="item"><p class="n">04</p><p><b>Prefer vacant or vacating units.</b> For occupied units the notice period, not relocation money, is the binding constraint.</p></div>
+<div class="item"><p class="n">05</p><p><b>Choose areas by renovation gain, not eviction success.</b> Success barely separates the top ZIP codes; Seattle or not matters more.</p></div>
+</div>
+<aside>Actions 1–3 come straight from H1–H3. Actions 4–5 come from H4: the legal cost is the same everywhere in a jurisdiction, so it changes the timing and the net return, not the choice of ZIP code.</aside>
+</section>
+
+<section id="limits">
+<p class="eyebrow">Limits</p>
+<h2>What the data cannot tell you</h2>
+<table>
+<tr><th>Limit</th><th>Effect</th></tr>
+<tr><td>No costs in the sales data</td><td>All gains are gross</td></tr>
+<tr><td>Association only</td><td>A renovation may not cause the premium</td></tr>
+<tr><td>House size recorded once</td><td>Added space between sales is invisible</td></tr>
+<tr><td>Few recorded renovations</td><td>H3 measures good condition, not renovation</td></tr>
+<tr><td>Eviction counts flagged as undercounts</td><td>True rates are higher; ranking likely holds</td></tr>
+<tr><td>Evictions are mostly unpaid-rent cases</td><td>They don’t measure renovation terminations</td></tr>
+<tr><td>Prices 2014–15, law 2025, local ordinances unchecked</td><td>Re-price, and verify with counsel before any notice</td></tr>
+</table>
+<aside>Next step: Bonnie’s renovation quotes, current prices for her own houses, and a lawyer’s read on the specific cities involved. Then questions.</aside>
+</section>
+
+<div id="n"></div>
+<script>
+const S=[...document.querySelectorAll('body>section')];let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`)}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('n').textContent=`${i+1} / ${S.length}  (arrow keys)`;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))i=Math.min(i+1,S.length-1);else if(['ArrowLeft','PageUp'].includes(e.key))i=Math.max(i-1,0);else return;show()});
+addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(i+1,S.length-1):Math.max(i-1,0);show()});
+addEventListener('resize',fit);fit();show();
+</script></body></html>

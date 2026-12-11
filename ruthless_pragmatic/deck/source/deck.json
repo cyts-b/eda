@@ -1,0 +1,7 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-11T11:05:51Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},
+"title":"Renovation returns vs. eviction exposure",
+"order":["cover","brief","questions","h1","h2","h3","h4-outcomes","h4-region","h4-gain","h4-cost","actions","limits"],
+"cover":"cover",
+"sections":{"s1":{"description":"Brief, data and the four questions","start":"cover"},"s2":{"description":"Renovation returns: what, how much, where (H1–H3)","start":"h1"},"s3":{"description":"Eviction exposure and what it costs (H4)","start":"h4-outcomes"},"s4":{"description":"Decision and limits","start":"actions"}},
+"faces":{"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
+"designSystems":[]}

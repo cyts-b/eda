@@ -7,8 +7,11 @@ Only the wording, the cold chart palette (grays, blue map fills) and the chart t
 
 - `ruthless_pragmatic.ipynb`: the analysis.
 - `images/`: charts saved by the notebook.
-- Slide deck (12 slides, a separate Claude artifact, private to its owner until shared):
-  https://claude.ai/artifact/TJtvMczfJHL4GK35CqJMSC
+- `deck/deck.html`: the slide deck (12 slides) as a standalone page. Open it in a
+  browser; arrow keys or clicks move between slides, and printing gives one slide per page.
+  Speaker notes are in the `<aside>` of each slide. `deck/source/` holds the original
+  Claude artifact files (`deck.json`, `deck.css`, `slides/`); the live, editable deck is
+  https://claude.ai/artifact/TJtvMczfJHL4GK35CqJMSC (private to its owner until shared).
 
 ## H4: eviction data (downloaded to `../data/` on first run, gitignored)
 
