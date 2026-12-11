@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does renovation pay off?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap">
+<style>
+:root{--ink:#0B2545;--paper:#F4F7FB;--paper2:#E4ECF5;--body:#45546A;--accent:#1A5FC0;--accent-dark:#8DBBFF;--rule:#C9D5E3;--card:#FCFDFE;--good:#0E6B45;--warn:#8F5400;--tint:#DCE8F8}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;display:flex;flex-direction:column;gap:24px}
+section h1,section h2,section h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+section p{margin:0;font-size:28px;line-height:1.4;color:var(--body)}
+section h1{font-size:104px;line-height:1.02}
+section h2{font-size:60px;line-height:1.08}
+section h3{font-size:36px;line-height:1.2}
+section .eyebrow{font-size:24px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
+section .small{font-size:24px}
+section.alt{background:var(--paper2)}
+section.dark{background:var(--ink);justify-content:center}
+section.dark h1,section.dark h2,section.dark h3{color:var(--paper)}
+section.dark p{color:#C3D1E6}
+section.dark .eyebrow{color:var(--accent-dark)}
+.stats{display:flex;gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.stat{flex:1;padding:32px 40px 0 0;display:flex;flex-direction:column;gap:12px}
+.stat .num{font-family:'DM Serif Display',Georgia,serif;font-size:104px;line-height:1;color:var(--accent)}
+.grid2{display:flex;gap:64px;flex:1}
+.col{flex:1;display:flex;flex-direction:column;gap:0}
+.col h3{padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.card{padding:22px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--rule)}
+.card .lead{font-weight:600;color:var(--ink)}
+.cards3{display:flex;gap:48px;flex:1;margin-top:16px}
+.hcard{flex:1;padding:32px 0 0;display:flex;flex-direction:column;gap:20px;border-top:2px solid var(--ink)}
+.hcard .q{font-style:italic}
+.result{display:flex;gap:56px;flex:1;align-items:stretch}
+.side{width:560px;display:flex;flex-direction:column;gap:20px}
+.verdict{align-self:flex-start;font-size:24px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:8px 20px;border-radius:999px;background:var(--good);color:#F4F7FB}
+.verdict.partly{background:var(--warn);color:#F4F7FB}
+.side table{border-collapse:collapse;width:100%}
+.side th,.side td{font-size:24px;text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);color:var(--ink)}
+.side th{color:var(--body);font-weight:600;border-bottom:2px solid var(--ink)}
+.chart{flex:1;background:#FFFFFF;border:1px solid var(--rule);border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center}
+.chart img{object-fit:contain}
+.recs{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.rec{display:flex;gap:32px;align-items:baseline;padding:18px 0;border-bottom:1px solid #2A4467}
+.rec .n{font-family:'DM Serif Display',Georgia,serif;font-size:56px;color:var(--accent-dark);width:60px}
+.rec p{font-size:32px}
+.rec b{color:var(--paper)}
+.foryou{background:var(--tint);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:4px}
+.foryou p{font-size:24px;color:var(--ink)}
+.foryou .label{font-size:24px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
+section.reveal-in .stat,section.reveal-in .hcard{animation:rise .6s ease both}
+section.reveal-in .stat:nth-child(2),section.reveal-in .hcard:nth-child(2){animation-delay:.15s}
+section.reveal-in .stat:nth-child(3),section.reveal-in .hcard:nth-child(3){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* standalone viewer */
+html,body{margin:0;height:100%;background:#1b1b1b;overflow:hidden}
+section{width:1920px;height:1080px;box-sizing:border-box;position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;display:none}
+section.on{display:flex}
+aside{display:none}
+#n{position:fixed;right:16px;bottom:12px;font:14px/1 sans-serif;color:#aaa}
+@media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;background:none}
+section{display:flex!important;position:relative;transform:none!important;break-after:page}#n{display:none}}
+</style></head><body>
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">For Bonnie Williams · King County sales, 2014–15</p>
+<h1>Where does renovation pay off for you?</h1>
+<p style="max-width:1250px">You want big returns and are open to renovating before you sell. We tested three ideas against a year of real sales to show which houses to fix up, how much to expect and where to look next.</p>
+<aside>Bonnie owns several houses, some in poorer neighbourhoods, and wants big returns. Everything in this deck answers one of her three questions: which houses, how much, and where. (Bonnie is a made-up client for this exercise.)</aside>
+</section>
+
+<section id="data" class="reveal-in">
+<p class="eyebrow">What we looked at</p>
+<h2>A year of real home sales around Seattle</h2>
+<p style="max-width:1400px">Every King County home sale from May 2014 to May 2015, so your houses can be compared with what actually sold nearby.</p>
+<div class="stats">
+<div class="stat"><p class="num">21,597</p><p>home sales to compare your houses with</p></div>
+<div class="stat"><p class="num">744</p><p>sales of homes with a renovation on record</p></div>
+<div class="stat"><p class="num">176</p><p>houses bought and resold within the year: real flips to learn from</p></div>
+</div>
+<aside>21,597 sales of 21,420 different houses; all of them were kept after cleaning. The 176 houses sold more than once are the basis for the question of how much she can gain.</aside>
+</section>
+
+<section id="assumptions" class="alt">
+<p class="eyebrow">How to read our numbers</p>
+<h2>What we assumed, and what it means for you</h2>
+<div class="grid2">
+<div class="col">
+<h3>About the data</h3>
+<div class="card"><p class="small"><span class="lead">Renovation years were fixed.</span> They had an extra zero (20140 = 2014), so we corrected all 744.</p></div>
+<div class="card"><p class="small"><span class="lead">No renovation year means “unknown”,</span> not “never renovated”. Those 3,848 sales are left out of renovation comparisons.</p></div>
+<div class="card"><p class="small"><span class="lead">Prices per sq ft</span> let us compare your small and big houses fairly.</p></div>
+</div>
+<div class="col">
+<h3>About the results</h3>
+<div class="card"><p class="small"><span class="lead">“Typical” means the middle house,</span> so one extreme sale can’t skew it.</p></div>
+<div class="card"><p class="small"><span class="lead">We only call a result real</span> when it is very unlikely to be luck.</p></div>
+<div class="card"><p class="small"><span class="lead">Every gain is before your costs,</span> and shows what sold for more, not a promise. Prices are from 2014–15.</p></div>
+</div>
+</div>
+<aside>Technical detail if asked: a result counts as real when p is below 0.05. Medians are used throughout. 177 repeat-sale rows are real sales and were kept; a 33-bedroom house is likely a typo but bedrooms aren’t used. Cleaning rule: fix clear errors, keep real sales, never guess missing values.</aside>
+</section>
+
+<section id="hypotheses" class="reveal-in">
+<p class="eyebrow">Your three questions</p>
+<h2>For each question, we tested one idea</h2>
+<div class="cards3">
+<div class="hcard"><p class="eyebrow">Question 1</p><p class="q">“Which of my houses are worth fixing up?”</p><h3>Idea: renovation adds the most value to older homes.</h3></div>
+<div class="hcard"><p class="eyebrow">Question 2</p><p class="q">“How much more could I sell for?”</p><h3>Idea: houses bought cheap for their area gain the most when resold.</h3></div>
+<div class="hcard"><p class="eyebrow">Question 3</p><p class="q">“Where should I renovate next?”</p><h3>Idea: renovation adds the most in cheaper areas.</h3></div>
+</div>
+<aside>We go through them one at a time: what we compared, what came out, and what it means for her houses.</aside>
+</section>
+
+<section id="0a5beaf4" class="reveal-in">
+<p class="eyebrow">Your three questions</p>
+<h2>For each question, we tested one idea</h2>
+<div class="cards3">
+<div class="hcard"><p class="eyebrow">Question 1</p><p class="q">“Which of my houses are worth fixing up?”</p><h3>Idea: renovation adds the most value to older homes.</h3></div>
+<div class="hcard"><p class="eyebrow">Question 2</p><p class="q">“How much more could I sell for?”</p><h3>Idea: houses bought cheap for their area gain the most when resold.</h3></div>
+<div class="hcard"><p class="eyebrow">Question 3</p><p class="q">“Where should I renovate next?”</p><h3>Idea: renovation adds the most in cheaper areas.</h3></div>
+</div>
+<aside>We go through them one at a time: what we compared, what came out, and what it means for her houses.</aside>
+</section>
+
+<section id="h1">
+<p class="eyebrow">Question 1 · Which houses should I fix up?</p>
+<h2>Fix up your 1940–79 homes first</h2>
+<div class="result">
+<div class="side">
+<p class="verdict partly">Idea partly true</p>
+<p class="small">Renovated homes vs. similar unrenovated ones nearby (same area, quality, size and age). Extra paid per sq ft:</p>
+<table>
+<tr><th>Built</th><th>Extra value</th><th>Reliable?</th></tr>
+<tr><td>1960–79</td><td><b>+15%</b></td><td>Yes</td></tr>
+<tr><td>1940–59</td><td><b>+5%</b></td><td>Likely</td></tr>
+<tr><td>1900–39</td><td>−3%</td><td>No, could be luck</td></tr>
+<tr><td>1980+</td><td colspan="2">Too few renovations</td></tr>
+</table>
+<div class="foryou"><p class="label">For you</p><p>Your mid-century houses are the ones worth fixing up. Your pre-war houses show no extra value from renovation.</p></div>
+</div>
+<div class="chart"><img src="images/renovation_by_build_era.png" alt="Two bar charts by year built. Left: median price per sq ft, renovated vs never renovated. Right: fair premium for look-alike homes: −3% for 1900–39, +5% for 1940–59, +15% for 1960–79, 0% for 1980–99." style="width:1008px;height:428px"></div>
+</div>
+<aside>Raw prices exaggerate the effect: renovated 1960–79 homes sell for $301 vs $216 per sq ft, about +40%, but renovated homes also tend to be in nicer areas and better built. Comparing only look-alike homes (same ZIP, grade, size quarter and age), +15% remains for 1960–79 (p &lt; 0.001) and +5% for 1940–59 (p ≈ 0.03). 1900–39: −3%, p ≈ 0.87, no real difference. So the idea holds only partly: mid-century homes, not the oldest.</aside>
+</section>
+
+<section id="h2" class="alt">
+<p class="eyebrow">Question 2 · How much more could I sell for?</p>
+<h2>Buy below the area price, resell at it</h2>
+<div class="result">
+<div class="side">
+<p class="verdict">Idea true</p>
+<p class="small">176 houses were resold about <b>6 months</b> later. The cheaper they were bought for their area, the more they gained.</p>
+<table>
+<tr><th>Bought at</th><th>Gain</th><th>Resold at</th></tr>
+<tr><td>42% below area</td><td><b>+72%</b></td><td>area price</td></tr>
+<tr><td>30% below</td><td>+61%</td><td>11% above</td></tr>
+<tr><td>13% below</td><td>+49%</td><td>22% above</td></tr>
+<tr><td>at or above</td><td>+8%</td><td>37% above</td></tr>
+</table>
+<div class="foryou"><p class="label">For you</p><p>Plan to resell at your area’s typical price per sq ft, not above. The gap to today’s price is your gain before costs.</p></div>
+</div>
+<div class="chart"><img src="images/bargain_gains.png" alt="Box plot of gain at resale for four groups, from biggest bargains to houses bought at or above the ZIP price. Median gain falls from about 72% to about 8%." style="width:975px;height:600px"></div>
+</div>
+<aside>Typical gain across all 176 houses: 54% (about $119,000); 95% sold for more. The link is strong and not luck (Spearman rho = −0.55, p &lt; 0.001). The biggest bargains resold at about their area price, not above it: cheap houses brought up to neighbourhood level, not oddly cheap first sales. If asked why −42% to −2% isn’t exactly +72%: each column is the middle house of its own list, and it’s not the same house in each list. For every single house the numbers add up exactly; worked out from the middle prices you get 68% instead of 72% (checked in the notebook after Finding 2). We can’t see what work was done between sales.</aside>
+</section>
+
+<section id="h3">
+<p class="eyebrow">Question 3 · Where should I renovate next?</p>
+<h2>Renovate in cheaper areas, not pricey ones</h2>
+<div class="result">
+<div class="side">
+<p class="verdict">Idea true</p>
+<p class="small">Older homes (pre-1970) in good shape vs. rundown ones, in 57 ZIP codes. Extra paid per sq ft for good shape:</p>
+<table>
+<tr><th>Area</th><th>Extra value</th></tr>
+<tr><td>Cheap ZIP codes</td><td><b>+8%</b></td></tr>
+<tr><td>Middle ZIP codes</td><td>+3%</td></tr>
+<tr><td>Pricey ZIP codes</td><td>−2%</td></tr>
+</table>
+<div class="foryou"><p class="label">For you</p><p>Look for big $ signs on the lighter, cheaper areas south of central Seattle. Start with <b>98146</b> White Center (+29%) and <b>98144</b> Central District (+24%).</p></div>
+</div>
+<div class="chart"><img src="images/renovation_gain_map.png" alt="Map of the Seattle area. Each ZIP code is shaded by its price per sq ft: light for cheap ($145–181), medium for middle ($194–303), dark for pricey ($316–565); the pricey ones are in north and central Seattle. On top, ZIP codes where improved pre-1970 homes sell for more per sq ft than rundown ones have a green dollar sign sized by the gain; ZIP codes with no gain are dark grey dots, mostly in the pricey north. The biggest dollar signs are labelled: 98146 +29%, 98070 +28%, 98144 +24%, 98188 +21%, 98168 +17%." style="width:1000px;height:575px"></div>
+</div>
+<aside>Map: each $ is a ZIP code where improved older homes sell for more per sq ft than rundown ones; the bigger the $, the bigger the gain. The shading underneath is the ZIP code’s price group: light = cheap, dark = pricey. Grey dots are ZIP codes with no gain, mostly on the dark, pricey areas of north Seattle. Of the 13 ZIP codes with a gain over 10%, 6 are cheap, 7 middle and none pricey. Cheap vs pricey difference is not luck (p &lt; 0.001). Only ZIP codes with at least 10 rundown and 10 improved sales count. Caveat: only about 7% of the improved homes have a renovation on record; the rest are simply in good condition, which is what a renovation aims for. Negative gaps in pricey areas come from size: improved homes there are bigger, and bigger homes cost less per sq ft, but they still sell for more in total. 98146 and 98144 are strong both per sq ft and in total price (+58% and +56%); 98070 Vashon (+28%) rests on only 10 rundown sales.</aside>
+</section>
+
+<section id="recommend" class="dark" style="justify-content:flex-start">
+<p class="eyebrow">Your next moves</p>
+<h2>Fix up mid-century homes in cheaper areas</h2>
+<div class="recs">
+<div class="rec"><p class="n">1</p><p><b>Renovate your 1940–79 houses in cheap and middle areas</b> before you sell. Questions 1 and 3 both point there.</p></div>
+<div class="rec"><p class="n">2</p><p><b>Sell your houses in pricey areas as they are.</b> Buyers there pay for location, not the finish.</p></div>
+<div class="rec"><p class="n">3</p><p><b>Price each flip against its area’s typical price per sq ft.</b> Go ahead only if your renovation costs are well below that gap.</p></div>
+<div class="rec"><p class="n">4</p><p><b>For your next buy, look for rundown 1940–79 houses priced below their area</b>, starting in 98146 and 98144.</p></div>
+</div>
+<aside>The three answers line up: the right house is mid-century, bought below its neighbourhood price, in a cheap or middle area. The gap to the area’s typical price is a realistic estimate of the gain, not a guarantee.</aside>
+</section>
+
+<section id="limits" class="alt">
+<p class="eyebrow">Before you act</p>
+<h2>What to check before you commit money</h2>
+<div class="grid2">
+<div class="col">
+<div class="card"><p class="small"><span class="lead">Add your own costs.</span> Renovation, holding and selling costs aren’t in the data; every gain shown is before them.</p></div>
+<div class="card"><p class="small" style="transform:translate(0, -1px)"><span class="lead">Treat gains as a guide.</span> The data shows which houses sold for more, not that renovation alone made them.</p></div>
+<div class="card"><p class="small"><span class="lead">Few renovations are on record,</span> so Question 3 relies on condition instead.</p></div>
+</div>
+<div class="col">
+<div class="card"><p class="small"><span class="lead">Check today’s prices.</span> These sales are from 2014–15.</p></div>
+<div class="card"><p class="small"><span class="lead">Size is recorded once,</span> so we can’t tell if a renovation added space.</p></div>
+<div class="card"><p class="small"><span class="lead">Get legal advice on tenants.</span> Evicting to sell is a legal and ethical question outside this analysis.</p></div>
+</div>
+</div>
+<aside>A natural next step: add Bonnie’s real renovation quotes and current prices for her own houses, then rank them by expected gain after costs.</aside>
+</section>
+
+<div id="n"></div>
+<script>
+const S=[...document.querySelectorAll('body>section')];let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`)}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('n').textContent=`${i+1} / ${S.length}  (arrow keys)`;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))i=Math.min(i+1,S.length-1);else if(['ArrowLeft','PageUp'].includes(e.key))i=Math.max(i-1,0);else return;show()});
+addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(i+1,S.length-1):Math.max(i-1,0);show()});
+addEventListener('resize',fit);fit();show();
+</script></body></html>
