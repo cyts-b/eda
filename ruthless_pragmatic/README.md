@@ -3,10 +3,12 @@
 A terse, decision-focused edition of the renovation analysis in `../04_eda.ipynb`,
 with a supplementary eviction analysis (H4). Sections 1–4 use the same data,
 calculations and results as `04_eda.ipynb` (all 16 text outputs are identical).
-Only the wording, the gray chart palette and the chart titles differ.
+Only the wording, the cold chart palette (grays, blue map fills) and the chart titles differ.
 
 - `ruthless_pragmatic.ipynb`: the analysis.
 - `images/`: charts saved by the notebook.
+- Slide deck (12 slides, a separate Claude artifact, private to its owner until shared):
+  https://claude.ai/artifact/TJtvMczfJHL4GK35CqJMSC
 
 ## H4: eviction data (downloaded to `../data/` on first run, gitignored)
 
